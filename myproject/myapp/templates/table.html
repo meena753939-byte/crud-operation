@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+       table tr:hover td {
+            background-color: black;
+            color: white;
+
+
+        }
+    </style>
+</head>
+<body>
+    <table border="1" cellpadding="10" >
+        <tr  style="background-color: red; color: black;">
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>edit</th>
+        <th>delete</th>
+        </tr>
+    {% for s in students %}
+    <tr>
+        <td >{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.age }}</td>
+        
+        <td><a href="{% url 'update_forms' s.id %}"><i class="fa-regular fa-pen-to-square"></i> </a></td>
+        <td><a href="{% url 'student_delete' s.id %}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="4">No Data Found</td>
+    </tr>
+    {% endfor %}
+
+</table>
+</body>
+</html>
